@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review your Bookify basket.">
+  <title>Your cart | Bookify</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="cart">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Bookify home"><svg class="brand-icon" viewBox="0 0 42 32" aria-hidden="true"><path d="M21 7C15 2 7 3 3 5v21c7-3 13-2 18 3m0-22c6-5 14-6 18-4v21c-7-3-13-2-18 3M21 7v22M8 10c4-1 7 0 10 2m16-2c-4-1-7 0-10 2" /></svg><span>Bookify</span></a>
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="index.html" data-page-link="index">Home</a><a href="shop.html" data-page-link="shop">Shop</a>
+      <a href="cart.html" data-page-link="cart">Cart (0)</a><a href="about.html" data-page-link="about">About Us</a>
+      <a href="login.html" data-page-link="login">Login / Account</a>
+      <label class="sr-only" for="currency-select">Display currency</label>
+      <select class="currency-select" id="currency-select" aria-label="Display currency"><option value="TRY">TRY ₺</option><option value="USD">USD $</option><option value="EUR">EUR €</option></select>
+    </nav>
+  </header>
+  <main class="page-shell">
+    <section class="page-intro cart-intro"><p class="eyebrow">Almost time to get reading</p><h1>Your basket</h1><p>A few good things, all in one place.</p></section>
+    <div class="cart-layout">
+      <section class="cart-main">
+        <div class="cart-section-heading"><h2>Your picks</h2><a class="text-link" href="shop.html">Keep browsing →</a></div>
+        <div id="cart-items" class="cart-items"></div>
+      </section>
+      <aside class="cart-summary">
+        <p class="eyebrow">The little details</p><h2>Order Summary</h2>
+        <div class="summary-row"><span>Subtotal</span><strong id="cart-subtotal">0</strong></div>
+        <div class="summary-row"><span>Shipping</span><strong class="free-shipping">Free</strong></div>
+        <div class="summary-total"><span>Total</span><strong id="cart-total">0</strong></div>
+        <p class="shipping-note">A little joy, delivered free.</p>
+        <button class="button checkout-button" type="button" onclick="checkout()">Continue to checkout</button>
+        <button class="button button-outline clear-cart-button" type="button" onclick="clear_cart()">Clear Cart</button>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer"><a class="brand" href="index.html"><svg class="brand-icon" viewBox="0 0 42 32" aria-hidden="true"><path d="M21 7C15 2 7 3 3 5v21c7-3 13-2 18 3m0-22c6-5 14-6 18-4v21c-7-3-13-2-18 3M21 7v22" /></svg><span>Bookify</span></a><p>Make room for a good story.</p><span>© 2026 Bookify</span></footer>
+</body>
+</html>

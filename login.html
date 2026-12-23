@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sign in to your Bookify account.">
+  <title>Your account | Bookify</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="login">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Bookify home"><svg class="brand-icon" viewBox="0 0 42 32" aria-hidden="true"><path d="M21 7C15 2 7 3 3 5v21c7-3 13-2 18 3m0-22c6-5 14-6 18-4v21c-7-3-13-2-18 3M21 7v22M8 10c4-1 7 0 10 2m16-2c-4-1-7 0-10 2" /></svg><span>Bookify</span></a>
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="index.html" data-page-link="index">Home</a>
+      <a href="shop.html" data-page-link="shop">Shop</a>
+      <a href="cart.html" data-page-link="cart">Cart (0)</a>
+      <a href="about.html" data-page-link="about">About Us</a>
+      <a href="login.html" data-page-link="login">Login / Account</a>
+      <label class="sr-only" for="currency-select">Display currency</label>
+      <select class="currency-select" id="currency-select" aria-label="Display currency"><option value="TRY">TRY ₺</option><option value="USD">USD $</option><option value="EUR">EUR €</option></select>
+    </nav>
+  </header>
+  <main class="account-page">
+    <section class="account-card">
+      <div class="account-aside"><p class="eyebrow">Welcome, reader</p><h1>Your next chapter starts here.</h1><p>Sign in to keep your favorite finds close.</p><div class="account-aside-mark" aria-hidden="true">B.</div></div>
+      <div class="account-content">
+        <div id="account-panel" class="account-panel" hidden>
+          <p class="eyebrow">Your Bookify account</p><h2 id="account-name">Welcome!</h2><p id="account-email" class="account-email"></p>
+          <button type="button" onclick="logout_user()" class="button button-outline">Log Out</button>
+        </div>
+        <div id="auth-forms">
+          <p class="eyebrow">Your personal bookshelf</p><h2>Come on in.</h2>
+          <button id="google-login-btn" type="button" class="button google-button"><span class="google-g">G</span> Continue with Google</button>
+          <div class="auth-divider"><span>or use your email</span></div>
+          <div class="auth-tabs" role="tablist" aria-label="Account options">
+            <button type="button" class="auth-tab is-active" role="tab" aria-selected="true" aria-controls="login-panel" data-auth-tab="login">Login</button>
+            <button type="button" class="auth-tab" role="tab" aria-selected="false" aria-controls="register-panel" data-auth-tab="register">Create account</button>
+          </div>
+          <form id="login-panel" class="auth-form" data-auth-panel="login" onsubmit="handle_login(event)">
+            <label for="login-email">Email address</label><input type="email" id="login-email" placeholder="you@example.com" autocomplete="email" required>
+            <label for="login-password">Password</label><input type="password" id="login-password" placeholder="Your password" autocomplete="current-password" required>
+            <button type="submit" class="button auth-submit">Login to Bookify</button>
+          </form>
+          <form id="register-panel" class="auth-form" data-auth-panel="register" onsubmit="handle_register(event)" hidden>
+            <label for="reg-name">Your name</label><input type="text" id="reg-name" placeholder="Full name" autocomplete="name" required>
+            <label for="reg-email">Email address</label><input type="email" id="reg-email" placeholder="you@example.com" autocomplete="email" required>
+            <label for="reg-password">Password</label><input type="password" id="reg-password" placeholder="At least 6 characters" autocomplete="new-password" minlength="6" required>
+            <button type="submit" class="button auth-submit">Create your account</button>
+          </form>
+          <p class="auth-note">By continuing, you agree to keep making time for good stories.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand" href="index.html"><svg class="brand-icon" viewBox="0 0 42 32" aria-hidden="true"><path d="M21 7C15 2 7 3 3 5v21c7-3 13-2 18 3m0-22c6-5 14-6 18-4v21c-7-3-13-2-18 3M21 7v22" /></svg><span>Bookify</span></a><p>Make room for a good story.</p><span>© 2026 Bookify</span></footer>
+
+  <script type="module">
+    // Firebase Google Login configuration (paste your own config from Firebase Console)
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD6-RT9wvHzcDU0YiAMYRBfdVOxezx-oFM",
+      authDomain: "bookify-app-4bbed.firebaseapp.com",
+      projectId: "bookify-app-4bbed",
+      storageBucket: "bookify-app-4bbed.firebasestorage.app",
+      messagingSenderId: "423574122524",
+      appId: "1:423574122524:web:5c8b5a04408b0ea12eafd9",
+      measurementId: "G-9F9YRPMRGH"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+
+    const googleBtn = document.getElementById("google-login-btn");
+    if (googleBtn) {
+      googleBtn.addEventListener("click", () => {
+        signInWithPopup(auth, provider)
+          .then((result) => {
+            const user = result.user;
+            localStorage.setItem("bookify_user", JSON.stringify({
+              name: user.displayName,
+              email: user.email
+            }));
+            window.location.href = "index.html";
+          })
+          .catch((error) => {
+            alert("Google login failed: " + error.message);
+          });
+      });
+    }
+  </script>
+</body>
+</html>

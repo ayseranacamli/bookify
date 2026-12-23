@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shop books and thoughtful stationery at Bookify.">
+  <title>Shop | Bookify</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="shop">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Bookify home">
+      <svg class="brand-icon" viewBox="0 0 42 32" aria-hidden="true"><path d="M21 7C15 2 7 3 3 5v21c7-3 13-2 18 3m0-22c6-5 14-6 18-4v21c-7-3-13-2-18 3M21 7v22M8 10c4-1 7 0 10 2m16-2c-4-1-7 0-10 2" /></svg>
+      <span>Bookify</span>
+    </a>
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="index.html" data-page-link="index">Home</a><a href="shop.html" data-page-link="shop">Shop</a>
+      <a href="cart.html" data-page-link="cart">Cart (0)</a><a href="about.html" data-page-link="about">About Us</a>
+      <a href="login.html" data-page-link="login">Login / Account</a>
+      <label class="sr-only" for="currency-select">Display currency</label>
+      <select class="currency-select" id="currency-select" aria-label="Display currency">
+        <option value="TRY">TRY ₺</option><option value="USD">USD $</option><option value="EUR">EUR €</option>
+      </select>
+    </nav>
+  </header>
+  <main class="page-shell">
+    <section class="page-intro shop-intro">
+      <p class="eyebrow">Take your time. Find your thing.</p>
+      <h1>The Bookshop</h1>
+      <p>Books for curious minds, stationery for ideas in progress.</p>
+    </section>
+    <div class="shop-layout">
+      <aside class="shop-sidebar">
+        <p class="eyebrow">A thoughtful little search</p><h2>Find your next favorite</h2>
+        <label for="search-input">Search</label>
+        <input type="search" id="search-input" placeholder="Title, author, category…" oninput="filter_products()">
+        <label for="type-filter">Shop by type</label>
+        <select id="type-filter" onchange="change_product_type()">
+          <option value="all">All products</option><option value="books">Books</option><option value="stationery">Stationery</option>
+        </select>
+        <label for="category-filter">Category</label>
+        <select id="category-filter" onchange="change_category()">
+          <option value="all">All categories</option>
+          <option value="Roman">Roman</option><option value="Sci-Fi">Sci-Fi</option>
+          <option value="Psychology">Psychology</option><option value="History">History</option>
+          <option value="Fantasy">Fantasy</option><option value="Self-Help">Self-Help</option>
+          <option value="Classics">Classics</option><option value="Notebooks">Notebooks</option>
+          <option value="Fountain Pens">Fountain Pens</option><option value="Planners">Planners</option>
+          <option value="Bookmarks">Bookmarks</option><option value="Desk Organizers">Desk Organizers</option>
+          <option value="Highlighters">Highlighters</option>
+        </select>
+        <label for="price-sort">Sort by price</label>
+        <select id="price-sort" onchange="sort_products()">
+          <option value="default">Recommended</option><option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+        </select>
+        <button class="button button-outline clear-filters" type="button" onclick="clear_filters()">Clear Filters</button>
+      </aside>
+      <section class="shop-results" aria-label="Shop items">
+        <div class="results-heading"><div><p class="eyebrow">Made for your next chapter</p><h2>Our shelves</h2></div><span class="results-note">Books & stationery</span></div>
+        <div id="product-list" class="product-grid"></div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <a class="brand" href="index.html"><svg class="brand-icon" viewBox="0 0 42 32" aria-hidden="true"><path d="M21 7C15 2 7 3 3 5v21c7-3 13-2 18 3m0-22c6-5 14-6 18-4v21c-7-3-13-2-18 3M21 7v22" /></svg><span>Bookify</span></a>
+    <p>Make room for a good story.</p><span>© 2026 Bookify</span>
+  </footer>
+</body>
+</html>

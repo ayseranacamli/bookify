@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find your next favorite book and thoughtful stationery at Bookify.">
+  <title>Bookify | Stories worth keeping</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="index">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Bookify home">
+      <svg class="brand-icon" viewBox="0 0 42 32" aria-hidden="true"><path d="M21 7C15 2 7 3 3 5v21c7-3 13-2 18 3m0-22c6-5 14-6 18-4v21c-7-3-13-2-18 3M21 7v22M8 10c4-1 7 0 10 2m16-2c-4-1-7 0-10 2" /></svg>
+      <span>Bookify</span>
+    </a>
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="index.html" data-page-link="index">Home</a>
+      <a href="shop.html" data-page-link="shop">Shop</a>
+      <a href="cart.html" data-page-link="cart">Cart (0)</a>
+      <a href="about.html" data-page-link="about">About Us</a>
+      <a href="login.html" data-page-link="login">Login / Account</a>
+      <label class="sr-only" for="currency-select">Display currency</label>
+      <select class="currency-select" id="currency-select" aria-label="Display currency">
+        <option value="TRY">TRY ₺</option><option value="USD">USD $</option><option value="EUR">EUR €</option>
+      </select>
+    </nav>
+  </header>
+
+  <main>
+    <section class="home-hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Good stories. Thoughtful things.</p>
+        <h1>Find your next<br><em>favorite chapter.</em></h1>
+        <p>Explore a considered collection of books and desk essentials, chosen for curious minds and slow afternoons.</p>
+        <a class="button" href="shop.html">Explore Shop <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-art" role="img" aria-label="Illustration of books and a reading nook">
+        <div class="hero-sun"></div><div class="book-stack book-stack-one"></div><div class="book-stack book-stack-two"></div>
+        <div class="hero-book"><span>MAKE<br>ROOM FOR<br>A STORY</span></div><div class="hero-plant">✳</div>
+      </div>
+    </section>
+
+    <section class="section-shell category-section">
+      <div class="section-heading section-heading-row">
+        <div><p class="eyebrow">Follow your curiosity</p><h2>Browse a shelf</h2></div>
+        <a class="text-link" href="shop.html">All products <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="category-grid category-strip">
+        <a class="category-card" href="shop.html?category=Roman"><span class="category-icon">▤</span><strong>Roman</strong></a>
+        <a class="category-card" href="shop.html?category=Sci-Fi"><span class="category-icon">✧</span><strong>Sci-Fi</strong></a>
+        <a class="category-card" href="shop.html?category=Psychology"><span class="category-icon">◉</span><strong>Psychology</strong></a>
+        <a class="category-card" href="shop.html?category=History"><span class="category-icon">◷</span><strong>History</strong></a>
+        <a class="category-card" href="shop.html?category=Fantasy"><span class="category-icon">✦</span><strong>Fantasy</strong></a>
+        <a class="category-card" href="shop.html?category=Self-Help"><span class="category-icon">↗</span><strong>Self-Help</strong></a>
+        <a class="category-card" href="shop.html?category=Classics"><span class="category-icon">❧</span><strong>Classics</strong></a>
+        <a class="category-card" href="shop.html?category=Notebooks"><span class="category-icon">▧</span><strong>Notebooks</strong></a>
+        <a class="category-card" href="shop.html?category=Pens"><span class="category-icon">✒</span><strong>Pens</strong></a>
+        <a class="category-card" href="shop.html?category=Planners"><span class="category-icon">▦</span><strong>Planners</strong></a>
+      </div>
+    </section>
+
+    <section class="section-shell home-products">
+      <div class="section-heading section-heading-row">
+        <div><p class="eyebrow">Reader favorites</p><h2>Bestsellers</h2></div>
+        <a class="text-link" href="shop.html?type=books">Shop all books <span aria-hidden="true">→</span></a>
+      </div>
+      <div id="bestseller-list" class="product-grid"></div>
+    </section>
+
+    <section class="stationery-banner">
+      <div><p class="eyebrow">A little order, a lot of possibility</p><h2>Complete your desk.</h2><p>Notebooks, planners, and everyday tools for ideas worth keeping.</p></div>
+      <a class="button button-light" href="shop.html?type=stationery">Explore stationery <span aria-hidden="true">→</span></a>
+      <div class="banner-doodle" aria-hidden="true">✳</div>
+    </section>
+
+    <section class="section-shell home-products">
+      <div class="section-heading section-heading-row">
+        <div><p class="eyebrow">Useful things, beautifully made</p><h2>Stationery picks</h2></div>
+        <a class="text-link" href="shop.html?type=stationery">Shop stationery <span aria-hidden="true">→</span></a>
+      </div>
+      <div id="stationery-picks" class="product-grid"></div>
+    </section>
+
+    <section class="section-shell home-products new-arrivals-section">
+      <div class="section-heading section-heading-row">
+        <div><p class="eyebrow">Fresh on the shelf</p><h2>New arrivals</h2></div>
+        <a class="text-link" href="shop.html">See everything <span aria-hidden="true">→</span></a>
+      </div>
+      <div id="new-arrivals" class="product-grid"></div>
+    </section>
+
+    <section class="newsletter section-shell">
+      <div><p class="eyebrow">A good thing in your inbox</p><h2>Notes from our shelves.</h2><p>Fresh finds and reading inspiration, now and then.</p></div>
+      <form id="newsletter-form" class="newsletter-form">
+        <label class="sr-only" for="newsletter-email">Email address</label>
+        <input id="newsletter-email" type="email" placeholder="Your email address" required>
+        <button class="button" type="submit">Sign me up</button>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <a class="brand" href="index.html"><svg class="brand-icon" viewBox="0 0 42 32" aria-hidden="true"><path d="M21 7C15 2 7 3 3 5v21c7-3 13-2 18 3m0-22c6-5 14-6 18-4v21c-7-3-13-2-18 3M21 7v22" /></svg><span>Bookify</span></a>
+    <p>Make room for a good story.</p><span>© 2026 Bookify</span>
+  </footer>
+</body>
+</html>
